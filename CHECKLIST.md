@@ -7,3 +7,4 @@
 - [ ] 25.12. The land row compares `tests/data/cases.toml` with the kernel's `check-cases` file on the MAIN of fs-kernel-types at that time.
 - [ ] 25.12. Release 0.1.0 after the rows; the repo name is new (`fs-object-language-tag`): the org repo and the allowed-sources line are made by their owners.
 - [ ] 25.12. Card for the owner of `fs-object`: `Object::make` applies no size bound before `Kind::check`; one contract-wide bound would cover every kind (this kind bounds its own input first).
+- [ ] 25.12. Lock against the index after fs-object 0.8.0 is indexed (the `Cargo.lock` is not changed in the 0.8.0 move).

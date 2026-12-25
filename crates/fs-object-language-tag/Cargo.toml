@@ -14,7 +14,7 @@ categories = ["parser-implementations"]
 [dependencies]
 oxilangtag = "=0.1.6"
 # The object contract: the kind implements `Kind`, the contract makes the object. The only FreeSynergy crate a value kind needs.
-fs-object = { version = "0.7.1", registry = "freesynergy" }
+fs-object = { version = "0.8.0", registry = "freesynergy" }
 
 [dev-dependencies]
 toml = { version = "1", default-features = false, features = ["parse", "serde"] }
