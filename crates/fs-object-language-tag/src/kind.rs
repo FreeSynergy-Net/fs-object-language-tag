@@ -1,0 +1,29 @@
+//! `LanguageTag`: the kind of object "language tag".
+//!
+//! Pattern: Template method with a sealed call – the kind brings its check, only the contract (`Object::make`) calls it.
+
+use fs_object::{AiCeiling, CheckToken, Kind, Marking, Sight};
+
+use crate::{Language, LanguageProblem};
+
+/// The kind of object "language tag". Make one with `Object::<LanguageTag>::make("pt-BR")`.
+#[derive(Clone, Copy, Debug)]
+pub struct LanguageTag;
+
+impl Kind for LanguageTag {
+    const NAME: &'static str = "language-tag";
+    const VERSION: u32 = 1;
+    const MARKING: Marking = Marking::Open;
+    const SIGHT: Sight = Sight::Owner;
+    const AI_CEILING: AiCeiling = AiCeiling::ReadWrite;
+    type Value = Language;
+    type Problem = LanguageProblem;
+
+    fn check(_token: &CheckToken, raw: &str) -> Result<Language, LanguageProblem> {
+        Language::parse(raw)
+    }
+
+    fn text(value: &Language) -> String {
+        value.as_str().to_owned()
+    }
+}
