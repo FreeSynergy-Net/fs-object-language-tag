@@ -1,4 +1,4 @@
-# The Windows gate of this repo: fmt, clippy (pedantic) and tests on windows-2022 on every push (caller of the reusable _windows-check.yml of fs-tool-release). The pin moves with the pin round (scripts/pin-refs.sh).
+# The Windows gate of this repo: fmt, clippy (pedantic) and tests on windows-2022 on every push, on every branch (caller of the reusable _windows-check.yml of fs-tool-release; the pin moves with the pin round).
 name: windows
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   windows:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/_windows-check.yml@988f0b42c7b84afa7bc83582cf80e06fcde53093
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/_windows-check.yml@0a2d388b993263ad8e4b925e9a4f65ac1d87d2a4
     with:
       cache: ${{ github.event_name != 'workflow_dispatch' || inputs.cache }} # push: cache on; by hand: the input above
     #   (more, optional)
