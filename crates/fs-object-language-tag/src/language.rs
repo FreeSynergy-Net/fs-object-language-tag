@@ -16,12 +16,13 @@ const RAW_LIMIT: usize = 1024;
 pub struct Language(String);
 
 impl Language {
-    /// From what was typed (spaces around it do not matter). Crate-private: a value comes into the world only through the contract
-    /// (`Object::<LanguageTag>::make`), never bare.
+    /// From what was typed (spaces around it do not matter): the ONE pure BCP 47 parse; the check of the kind calls it. It makes a
+    /// VALUE for those who only need the tag (a language chain); an OBJECT still comes only through the contract
+    /// (`Object::<LanguageTag>::make`).
     ///
     /// # Errors
     /// The first rule the text breaks.
-    pub(crate) fn parse(typed: &str) -> Result<Self, LanguageProblem> {
+    pub fn parse(typed: &str) -> Result<Self, LanguageProblem> {
         // bound the work first: no language tag is longer than this, and nothing may trim or parse a megabyte
         if typed.len() > RAW_LIMIT {
             return Err(LanguageProblem::BadLanguage);
