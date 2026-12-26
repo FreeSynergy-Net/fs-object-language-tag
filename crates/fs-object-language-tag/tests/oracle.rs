@@ -5,6 +5,12 @@
 use fs_object::Object;
 use fs_object_language_tag::LanguageTag;
 
+/// A fixed id (version 7): the contract takes the id from the caller.
+fn id() -> fs_object::ObjectId {
+    fs_object::ObjectId::from_bytes([1, 2, 3, 4, 5, 6, 0x70, 8, 0x80, 1, 2, 3, 4, 5, 6, 7])
+        .expect("a version 7 id")
+}
+
 struct Case {
     input: String,
     accept: bool,
@@ -33,7 +39,7 @@ fn cases() -> Vec<Case> {
 #[test]
 fn the_contract_makes_an_object_of_every_accepted_case_and_refuses_the_rest() {
     for c in cases() {
-        match (Object::<LanguageTag>::make(&c.input), c.accept) {
+        match (Object::<LanguageTag>::make(id(), &c.input), c.accept) {
             (Ok(planned), true) => assert_eq!(
                 Some(planned.object.text().as_str()),
                 c.canonical.as_deref(),
@@ -53,8 +59,10 @@ fn the_contract_makes_an_object_of_every_accepted_case_and_refuses_the_rest() {
 #[test]
 fn the_stored_form_round_trips() {
     for c in cases().into_iter().filter(|c| c.accept) {
-        let once = Object::<LanguageTag>::make(&c.input).unwrap().object;
-        let again = Object::<LanguageTag>::make(&once.text()).unwrap().object;
+        let once = Object::<LanguageTag>::make(id(), &c.input).unwrap().object;
+        let again = Object::<LanguageTag>::make(id(), &once.text())
+            .unwrap()
+            .object;
         assert_eq!(once.text(), again.text(), "{:?}", c.input);
         assert_eq!(once.value(), again.value(), "{:?}", c.input);
     }
@@ -63,5 +71,5 @@ fn the_stored_form_round_trips() {
 #[test]
 fn a_megabyte_of_input_is_refused_by_the_contract() {
     let huge = "a".repeat(1_000_000);
-    assert!(Object::<LanguageTag>::make(&huge).is_err());
+    assert!(Object::<LanguageTag>::make(id(), &huge).is_err());
 }

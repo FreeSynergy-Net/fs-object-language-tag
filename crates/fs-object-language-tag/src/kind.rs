@@ -6,7 +6,7 @@ use fs_object::{AiCeiling, CheckToken, Declared, Kind, Marking, Sight};
 
 use crate::{Language, LanguageProblem};
 
-/// The kind of object "language tag". Make one with `Object::<LanguageTag>::make("pt-BR")`.
+/// The kind of object "language tag". Make one with `Object::<LanguageTag>::make(id, "pt-BR")`.
 #[derive(Clone, Copy, Debug)]
 pub struct LanguageTag;
 
