@@ -41,6 +41,21 @@ impl Language {
         &self.0
     }
 
+    /// The primary language subtag (`de` of `de-CH`, `zh` of `zh-Hant-TW`).
+    #[must_use]
+    pub fn primary_language(&self) -> String {
+        LanguageTag::parse(self.0.as_str())
+            .map(|tag| tag.primary_language().to_owned())
+            .unwrap_or_default()
+    }
+
+    /// The script subtag (`Hant` of `zh-Hant-TW`), if the tag names one.
+    #[must_use]
+    pub fn script(&self) -> Option<String> {
+        let tag = LanguageTag::parse(self.0.as_str()).ok()?;
+        tag.script().map(str::to_owned)
+    }
+
     /// The region subtag (`CH` of `de-CH`), if the tag names one.
     #[must_use]
     pub fn region(&self) -> Option<String> {

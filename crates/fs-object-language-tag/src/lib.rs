@@ -14,6 +14,8 @@ mod problem;
 
 #[cfg(test)]
 mod oracle_tests;
+#[cfg(test)]
+mod subtag_tests;
 
 pub use kind::LanguageTag;
 pub use language::Language;

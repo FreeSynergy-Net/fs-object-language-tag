@@ -9,3 +9,4 @@
 - [ ] 25.12. Card for the owner of `fs-object`: `Object::make` applies no size bound before `Kind::check`; one contract-wide bound would cover every kind (this kind bounds its own input first).
 - [ ] 25.12. Lock against the index after fs-object 0.8.0 is indexed (the `Cargo.lock` is not changed in the 0.8.0 move).
 - [ ] 26.12. Move onto the `fs-object` 0.9.0 model (no chrono, no uuid, no id, no clock in the model) in ONE wave of all kind crates right after 0.9.0 is released and indexed; the recipe is proven first by `fs-object-media-type` (branch `c15/model-090`). Not before: the model shape may still change (kind data cards of the object store), and a crate must not move twice. No committed `[patch]`; the lock comes from the registry.
+- [x] 26.12. Subtag accessors for the language chain of the text kind: `Language::primary_language()` and `Language::script()` next to `region()` (rows in `subtag_tests.rs`); the tag text is `as_str()`.
