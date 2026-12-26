@@ -42,7 +42,9 @@ impl Language {
         &self.0
     }
 
-    /// The primary language subtag (`de` of `de-CH`, `zh` of `zh-Hant-TW`).
+    /// The primary language subtag (`de` of `de-CH`, `zh` of `zh-Hant-TW`). A `Language` is valid by construction (only `parse` makes
+    /// one and it refuses what is not BCP 47), so the parse here cannot fail and the empty fallback is never reached; it is no
+    /// `Option` for that reason (unlike the script and the region, which a tag may lack).
     #[must_use]
     pub fn primary_language(&self) -> String {
         LanguageTag::parse(self.0.as_str())
