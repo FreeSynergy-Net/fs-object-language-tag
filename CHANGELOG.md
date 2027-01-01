@@ -2,7 +2,9 @@
 
 Version = tag.
 
-## Unreleased
+## 0.1.0
+
+- Working version, only lightly tested, may change (written with AI help, Claude Sonnet 5.5). The crate requires `fs-object` 0.10.0 (the kind contract) and ships as its own crate from the sparse Repository index.
 
 - Changed (AI-written, Claude Sonnet 5.5): kernel contract 0.8.0: `Declared` split (the kind declares name, version, marking, sight and AI ceiling in `impl Declared`, check and text stay in `impl Kind`); sight `Everyone` (was `Owner`). `Declared::VERSION` stays 1 (untagged). The golden declaration row follows.
 - Added (AI-written, Claude Sonnet 5.5): the value kind `LanguageTag` of the object contract (`fs-object` 0.8.0): the check of the language tag (BCP 47 (RFC 5646)), the value type `Language` and the refusal `LanguageProblem`. Declared: marking `Open`, sight everyone, AI ceiling read and write; the golden declaration row pins it.
